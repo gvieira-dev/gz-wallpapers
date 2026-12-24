@@ -1,0 +1,70 @@
+name: Update catalog & Deploy Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "wallpapers/**"
+      - "scripts/**"
+      - "package.json"
+      - "assets/**"
+      - "index.html"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generate wallpaper catalog
+        run: node scripts/generate-catalog.js
+
+      - name: Commit catalog if it changed
+        run: |
+          if [ -n "$(git status --porcelain -- wallpapers.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add wallpapers.json
+            git commit -m "chore: update wallpaper catalog [skip ci]"
+            git push
+          else
+            echo "Catalog is already up to date — nothing to commit."
+          fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

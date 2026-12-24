@@ -1,0 +1,478 @@
+{
+  "total": 52,
+  "categories": [
+    "anime",
+    "minimalist",
+    "nature"
+  ],
+  "wallpapers": [
+    {
+      "name": "anime-01",
+      "path": "wallpapers/anime/anime-01.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1920,
+      "height": 1080,
+      "resolution": "1920 × 1080"
+    },
+    {
+      "name": "anime-02",
+      "path": "wallpapers/anime/anime-02.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 2560,
+      "height": 1440,
+      "resolution": "2560 × 1440"
+    },
+    {
+      "name": "anime-03",
+      "path": "wallpapers/anime/anime-03.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1920,
+      "height": 1080,
+      "resolution": "1920 × 1080"
+    },
+    {
+      "name": "anime-04",
+      "path": "wallpapers/anime/anime-04.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1919,
+      "height": 1079,
+      "resolution": "1919 × 1079"
+    },
+    {
+      "name": "anime-05",
+      "path": "wallpapers/anime/anime-05.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1920,
+      "height": 1080,
+      "resolution": "1920 × 1080"
+    },
+    {
+      "name": "anime-06",
+      "path": "wallpapers/anime/anime-06.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1919,
+      "height": 1079,
+      "resolution": "1919 × 1079"
+    },
+    {
+      "name": "anime-07",
+      "path": "wallpapers/anime/anime-07.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1918,
+      "height": 1079,
+      "resolution": "1918 × 1079"
+    },
+    {
+      "name": "anime-08",
+      "path": "wallpapers/anime/anime-08.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1919,
+      "height": 1078,
+      "resolution": "1919 × 1078"
+    },
+    {
+      "name": "anime-09",
+      "path": "wallpapers/anime/anime-09.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1919,
+      "height": 1079,
+      "resolution": "1919 × 1079"
+    },
+    {
+      "name": "anime-10",
+      "path": "wallpapers/anime/anime-10.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1904,
+      "height": 1062,
+      "resolution": "1904 × 1062"
+    },
+    {
+      "name": "anime-11",
+      "path": "wallpapers/anime/anime-11.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1919,
+      "height": 1079,
+      "resolution": "1919 × 1079"
+    },
+    {
+      "name": "anime-12",
+      "path": "wallpapers/anime/anime-12.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1919,
+      "height": 1079,
+      "resolution": "1919 × 1079"
+    },
+    {
+      "name": "anime-13",
+      "path": "wallpapers/anime/anime-13.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1918,
+      "height": 1079,
+      "resolution": "1918 × 1079"
+    },
+    {
+      "name": "anime-14",
+      "path": "wallpapers/anime/anime-14.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1919,
+      "height": 1079,
+      "resolution": "1919 × 1079"
+    },
+    {
+      "name": "anime-15",
+      "path": "wallpapers/anime/anime-15.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1919,
+      "height": 1079,
+      "resolution": "1919 × 1079"
+    },
+    {
+      "name": "anime-16",
+      "path": "wallpapers/anime/anime-16.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1920,
+      "height": 1080,
+      "resolution": "1920 × 1080"
+    },
+    {
+      "name": "anime-17",
+      "path": "wallpapers/anime/anime-17.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1600,
+      "height": 900,
+      "resolution": "1600 × 900"
+    },
+    {
+      "name": "anime-18",
+      "path": "wallpapers/anime/anime-18.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 3840,
+      "height": 2160,
+      "resolution": "3840 × 2160"
+    },
+    {
+      "name": "anime-19",
+      "path": "wallpapers/anime/anime-19.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1919,
+      "height": 1031,
+      "resolution": "1919 × 1031"
+    },
+    {
+      "name": "anime-20",
+      "path": "wallpapers/anime/anime-20.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "resolution": "1536 × 1024"
+    },
+    {
+      "name": "anime-21",
+      "path": "wallpapers/anime/anime-21.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1920,
+      "height": 1080,
+      "resolution": "1920 × 1080"
+    },
+    {
+      "name": "anime-22",
+      "path": "wallpapers/anime/anime-22.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1920,
+      "height": 1080,
+      "resolution": "1920 × 1080"
+    },
+    {
+      "name": "anime-23",
+      "path": "wallpapers/anime/anime-23.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1920,
+      "height": 1080,
+      "resolution": "1920 × 1080"
+    },
+    {
+      "name": "anime-24",
+      "path": "wallpapers/anime/anime-24.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 3840,
+      "height": 2160,
+      "resolution": "3840 × 2160"
+    },
+    {
+      "name": "anime-25",
+      "path": "wallpapers/anime/anime-25.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1916,
+      "height": 1080,
+      "resolution": "1916 × 1080"
+    },
+    {
+      "name": "anime-26",
+      "path": "wallpapers/anime/anime-26.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 1920,
+      "height": 1080,
+      "resolution": "1920 × 1080"
+    },
+    {
+      "name": "anime-27",
+      "path": "wallpapers/anime/anime-27.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 2912,
+      "height": 1632,
+      "resolution": "2912 × 1632"
+    },
+    {
+      "name": "anime-28",
+      "path": "wallpapers/anime/anime-28.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 2912,
+      "height": 1632,
+      "resolution": "2912 × 1632"
+    },
+    {
+      "name": "anime-29",
+      "path": "wallpapers/anime/anime-29.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 2912,
+      "height": 1632,
+      "resolution": "2912 × 1632"
+    },
+    {
+      "name": "anime-30",
+      "path": "wallpapers/anime/anime-30.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 2912,
+      "height": 1632,
+      "resolution": "2912 × 1632"
+    },
+    {
+      "name": "anime-31",
+      "path": "wallpapers/anime/anime-31.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 2912,
+      "height": 1632,
+      "resolution": "2912 × 1632"
+    },
+    {
+      "name": "anime-32",
+      "path": "wallpapers/anime/anime-32.png",
+      "category": "anime",
+      "format": "PNG",
+      "width": 2912,
+      "height": 1632,
+      "resolution": "2912 × 1632"
+    },
+    {
+      "name": "min-01",
+      "path": "wallpapers/minimalist/min-01.png",
+      "category": "minimalist",
+      "format": "PNG",
+      "width": 1920,
+      "height": 1080,
+      "resolution": "1920 × 1080"
+    },
+    {
+      "name": "min-02",
+      "path": "wallpapers/minimalist/min-02.png",
+      "category": "minimalist",
+      "format": "PNG",
+      "width": 1919,
+      "height": 1079,
+      "resolution": "1919 × 1079"
+    },
+    {
+      "name": "min-03",
+      "path": "wallpapers/minimalist/min-03.png",
+      "category": "minimalist",
+      "format": "PNG",
+      "width": 1919,
+      "height": 1079,
+      "resolution": "1919 × 1079"
+    },
+    {
+      "name": "min-04",
+      "path": "wallpapers/minimalist/min-04.png",
+      "category": "minimalist",
+      "format": "PNG",
+      "width": 1919,
+      "height": 1079,
+      "resolution": "1919 × 1079"
+    },
+    {
+      "name": "min-05",
+      "path": "wallpapers/minimalist/min-05.png",
+      "category": "minimalist",
+      "format": "PNG",
+      "width": 1919,
+      "height": 1078,
+      "resolution": "1919 × 1078"
+    },
+    {
+      "name": "min-06",
+      "path": "wallpapers/minimalist/min-06.png",
+      "category": "minimalist",
+      "format": "PNG",
+      "width": 1920,
+      "height": 1080,
+      "resolution": "1920 × 1080"
+    },
+    {
+      "name": "min-07",
+      "path": "wallpapers/minimalist/min-07.png",
+      "category": "minimalist",
+      "format": "PNG",
+      "width": 4080,
+      "height": 2295,
+      "resolution": "4080 × 2295"
+    },
+    {
+      "name": "min-08",
+      "path": "wallpapers/minimalist/min-08.jpg",
+      "category": "minimalist",
+      "format": "JPG",
+      "width": 3840,
+      "height": 2400,
+      "resolution": "3840 × 2400"
+    },
+    {
+      "name": "nat-01",
+      "path": "wallpapers/nature/nat-01.jpg",
+      "category": "nature",
+      "format": "JPG",
+      "width": 5120,
+      "height": 2880,
+      "resolution": "5120 × 2880"
+    },
+    {
+      "name": "nat-02",
+      "path": "wallpapers/nature/nat-02.png",
+      "category": "nature",
+      "format": "PNG",
+      "width": 1920,
+      "height": 1080,
+      "resolution": "1920 × 1080"
+    },
+    {
+      "name": "nat-03",
+      "path": "wallpapers/nature/nat-03.png",
+      "category": "nature",
+      "format": "PNG",
+      "width": 1919,
+      "height": 1079,
+      "resolution": "1919 × 1079"
+    },
+    {
+      "name": "nat-04",
+      "path": "wallpapers/nature/nat-04.png",
+      "category": "nature",
+      "format": "PNG",
+      "width": 1919,
+      "height": 1079,
+      "resolution": "1919 × 1079"
+    },
+    {
+      "name": "nat-05",
+      "path": "wallpapers/nature/nat-05.png",
+      "category": "nature",
+      "format": "PNG",
+      "width": 1919,
+      "height": 1079,
+      "resolution": "1919 × 1079"
+    },
+    {
+      "name": "nat-06",
+      "path": "wallpapers/nature/nat-06.png",
+      "category": "nature",
+      "format": "PNG",
+      "width": 1919,
+      "height": 1079,
+      "resolution": "1919 × 1079"
+    },
+    {
+      "name": "nat-07",
+      "path": "wallpapers/nature/nat-07.png",
+      "category": "nature",
+      "format": "PNG",
+      "width": 1920,
+      "height": 1080,
+      "resolution": "1920 × 1080"
+    },
+    {
+      "name": "nat-08",
+      "path": "wallpapers/nature/nat-08.png",
+      "category": "nature",
+      "format": "PNG",
+      "width": 3000,
+      "height": 1688,
+      "resolution": "3000 × 1688"
+    },
+    {
+      "name": "nat-09",
+      "path": "wallpapers/nature/nat-09.png",
+      "category": "nature",
+      "format": "PNG",
+      "width": 1920,
+      "height": 1080,
+      "resolution": "1920 × 1080"
+    },
+    {
+      "name": "nat-10",
+      "path": "wallpapers/nature/nat-10.png",
+      "category": "nature",
+      "format": "PNG",
+      "width": 1920,
+      "height": 1080,
+      "resolution": "1920 × 1080"
+    },
+    {
+      "name": "nat-11",
+      "path": "wallpapers/nature/nat-11.png",
+      "category": "nature",
+      "format": "PNG",
+      "width": 3840,
+      "height": 2160,
+      "resolution": "3840 × 2160"
+    },
+    {
+      "name": "nat-12",
+      "path": "wallpapers/nature/nat-12.png",
+      "category": "nature",
+      "format": "PNG",
+      "width": 4096,
+      "height": 2296,
+      "resolution": "4096 × 2296"
+    }
+  ]
+}

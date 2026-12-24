@@ -1,0 +1,10 @@
+{
+  "name": "gz-wallpapers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GZ Wallpapers — a free, curated desktop wallpaper library.",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "catalog": "node scripts/generate-catalog.js"
+  }
+}
