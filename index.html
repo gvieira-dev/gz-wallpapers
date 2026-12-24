@@ -1,11 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="original">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GZ Wallpapers — Free desktop wallpapers</title>
   <meta name="description" content="GZ Wallpapers is a curated collection of free desktop wallpapers — anime, minimalist and nature — available in original resolution.">
   <meta name="theme-color" content="#171522">
+  <script>
+    (function () {
+      var colors = {
+        original: '#171522',
+        'rose-pine': '#191724',
+        nord: '#2e3440',
+        dracula: '#21222c',
+        midnight: '#070b18',
+        amoled: '#000000'
+      };
+      var theme = 'original';
+      try {
+        var saved = window.localStorage.getItem('gz-wallpapers-theme');
+        if (saved && Object.prototype.hasOwnProperty.call(colors, saved)) theme = saved;
+      } catch (_) {
+        /* localStorage unavailable: keep the default theme. */
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', colors[theme]);
+    })();
+  </script>
   <meta property="og:title" content="GZ Wallpapers">
   <meta property="og:description" content="A curated collection of wallpapers for your desktop.">
   <meta property="og:type" content="website">
@@ -42,18 +64,91 @@
           <span class="header-link-text">GitHub</span>
         </a>
 
-        <button class="snow-toggle" id="snow-toggle" type="button" aria-pressed="true" aria-label="Toggle snow effect" title="Toggle snow effect">
-          <svg class="snow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 12h20"/>
-            <path d="M12 2v20"/>
-            <path d="m20 16-4-4 4-4"/>
-            <path d="m4 8 4 4-4 4"/>
-            <path d="m16 4-4 4-4-4"/>
-            <path d="m8 20 4-4 4 4"/>
-          </svg>
-          <span class="snow-label">Snow</span>
-          <span class="switch" aria-hidden="true"><span class="switch-thumb"></span></span>
-        </button>
+        <div class="theme-picker" id="theme-picker">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="Choose a theme" title="Choose a theme">
+            <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8h1.6A4.8 4.8 0 0 0 21 10.1C21 6.1 16.9 3 12 3Z"/>
+              <circle cx="7.5" cy="11.5" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="10" cy="7.5" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="14.5" cy="7.5" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="17" cy="11" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            <span class="theme-toggle-label">Themes</span>
+            <svg class="theme-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+
+          <div class="theme-menu" id="theme-menu" role="menu" aria-labelledby="theme-toggle" hidden>
+            <p class="theme-menu-title" aria-hidden="true">Choose a theme</p>
+
+            <button class="theme-option" type="button" role="menuitemradio" aria-checked="true" data-theme-option="original">
+              <span class="theme-dot" style="--swatch:#9b87f5" aria-hidden="true"></span>
+              <span class="theme-option-text">
+                <span class="theme-option-name">GZ Original</span>
+                <span class="theme-option-desc">Signature purple</span>
+              </span>
+              <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </button>
+
+            <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="rose-pine">
+              <span class="theme-dot" style="--swatch:#c4a7e7" aria-hidden="true"></span>
+              <span class="theme-option-text">
+                <span class="theme-option-name">Rose Pine</span>
+                <span class="theme-option-desc">Soft rose &amp; lilac</span>
+              </span>
+              <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </button>
+
+            <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="nord">
+              <span class="theme-dot" style="--swatch:#88c0d0" aria-hidden="true"></span>
+              <span class="theme-option-text">
+                <span class="theme-option-name">Nord</span>
+                <span class="theme-option-desc">Cool arctic blue</span>
+              </span>
+              <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </button>
+
+            <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="dracula">
+              <span class="theme-dot" style="--swatch:#bd93f9" aria-hidden="true"></span>
+              <span class="theme-option-text">
+                <span class="theme-option-name">Dracula</span>
+                <span class="theme-option-desc">Vivid purple &amp; pink</span>
+              </span>
+              <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </button>
+
+            <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="midnight">
+              <span class="theme-dot" style="--swatch:#4da3ff" aria-hidden="true"></span>
+              <span class="theme-option-text">
+                <span class="theme-option-name">Midnight</span>
+                <span class="theme-option-desc">Deep electric blue</span>
+              </span>
+              <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </button>
+
+            <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="amoled">
+              <span class="theme-dot" style="--swatch:#ffffff" aria-hidden="true"></span>
+              <span class="theme-option-text">
+                <span class="theme-option-name">AMOLED</span>
+                <span class="theme-option-desc">Pure black contrast</span>
+              </span>
+              <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </header>

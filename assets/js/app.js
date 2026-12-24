@@ -1,6 +1,6 @@
 /* ==========================================================================
    GZ Wallpapers — app.js
-   Catalog loading, filtering, search, modal preview, downloads and snow.
+   Catalog loading, filtering, search, modal preview, downloads, themes and snow.
    ========================================================================== */
 
 (() => {
@@ -20,7 +20,16 @@
 
   const VALID_FILTERS = ['all', ...Object.keys(CATEGORY_LABELS)];
   const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
-  const SNOW_STORAGE_KEY = 'gz-wallpapers-snow';
+  const THEME_STORAGE_KEY = 'gz-wallpapers-theme';
+  const DEFAULT_THEME = 'original';
+  const THEMES = Object.freeze({
+    original: { color: '#171522' },
+    'rose-pine': { color: '#191724' },
+    nord: { color: '#2e3440' },
+    dracula: { color: '#21222c' },
+    midnight: { color: '#070b18' },
+    amoled: { color: '#000000' },
+  });
   const SKELETON_COUNT = 8;
 
   const ICONS = {
@@ -41,7 +50,11 @@
 
   const els = {
     snowCanvas: $('#snow-canvas'),
-    snowToggle: $('#snow-toggle'),
+    themePicker: $('#theme-picker'),
+    themeToggle: $('#theme-toggle'),
+    themeMenu: $('#theme-menu'),
+    themeOptions: $$('[data-theme-option]'),
+    themeColorMeta: $('meta[name="theme-color"]'),
     repoLinks: $$('[data-repo-link]'),
     readmeLinks: $$('[data-readme-link]'),
     searchForm: $('#search-form'),
@@ -642,32 +655,13 @@
 
   function initSnow() {
     const canvas = els.snowCanvas;
-    const toggle = els.snowToggle;
     const ctx = canvas && canvas.getContext ? canvas.getContext('2d', { alpha: true }) : null;
 
-    if (!ctx || !toggle) {
-      if (toggle) {
-        toggle.disabled = true;
-        toggle.setAttribute('aria-pressed', 'false');
-      }
-      return;
-    }
+    if (!ctx) return;
 
     const motionQuery = window.matchMedia(REDUCED_MOTION_QUERY);
 
-    let hasExplicitPreference = false;
-    let storedPreference = null;
-    try {
-      const saved = window.localStorage.getItem(SNOW_STORAGE_KEY);
-      if (saved === 'on' || saved === 'off') {
-        storedPreference = saved === 'on';
-        hasExplicitPreference = true;
-      }
-    } catch (_) {
-      /* localStorage may be unavailable (private mode / blocked storage). */
-    }
-
-    let enabled = hasExplicitPreference ? storedPreference : !motionQuery.matches;
+    let enabled = !motionQuery.matches;
     let width = Math.max(1, window.innerWidth);
     let height = Math.max(1, window.innerHeight);
     let particles = [];
@@ -826,20 +820,8 @@
       ctx.clearRect(0, 0, width, height);
     }
 
-    function setEnabled(value, persist) {
+    function setEnabled(value) {
       enabled = Boolean(value);
-
-      if (persist) {
-        hasExplicitPreference = true;
-        try {
-          window.localStorage.setItem(SNOW_STORAGE_KEY, enabled ? 'on' : 'off');
-        } catch (_) {
-          /* Ignore storage failures. */
-        }
-      }
-
-      toggle.setAttribute('aria-pressed', String(enabled));
-      toggle.classList.toggle('is-on', enabled);
 
       if (enabled) {
         start();
@@ -847,10 +829,6 @@
         stop();
       }
     }
-
-    toggle.addEventListener('click', () => {
-      setEnabled(!enabled, true);
-    });
 
     window.addEventListener('resize', () => {
       window.clearTimeout(resizeTimer);
@@ -866,9 +844,7 @@
     });
 
     const handleMotionPreference = (event) => {
-      if (!hasExplicitPreference) {
-        setEnabled(!event.matches, false);
-      }
+      setEnabled(!event.matches);
     };
 
     if (typeof motionQuery.addEventListener === 'function') {
@@ -878,7 +854,151 @@
     }
 
     resizeCanvas();
-    setEnabled(enabled, false);
+    setEnabled(enabled);
+  }
+
+  /* ------------------------------------------------------------------------
+     Theme selector
+     ------------------------------------------------------------------------ */
+
+  function getStoredTheme() {
+    try {
+      const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved && Object.prototype.hasOwnProperty.call(THEMES, saved)) return saved;
+    } catch (_) {
+      /* Ignore storage failures. */
+    }
+    return DEFAULT_THEME;
+  }
+
+  function initTheme() {
+    const { themePicker, themeToggle, themeMenu, themeOptions, themeColorMeta } = els;
+    if (!themePicker || !themeToggle || !themeMenu || themeOptions.length === 0) return;
+
+    function applyTheme(themeId, persist) {
+      const theme = Object.prototype.hasOwnProperty.call(THEMES, themeId) ? themeId : DEFAULT_THEME;
+
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeColorMeta) themeColorMeta.setAttribute('content', THEMES[theme].color);
+
+      themeOptions.forEach((option) => {
+        const selected = option.dataset.themeOption === theme;
+        option.setAttribute('aria-checked', String(selected));
+        option.classList.toggle('is-selected', selected);
+      });
+
+      if (persist) {
+        try {
+          window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+        } catch (_) {
+          /* Ignore storage failures. */
+        }
+      }
+    }
+
+    function isMenuOpen() {
+      return themeToggle.getAttribute('aria-expanded') === 'true';
+    }
+
+    function getSelectedOption() {
+      return (
+        themeOptions.find((option) => option.getAttribute('aria-checked') === 'true') || themeOptions[0]
+      );
+    }
+
+    function openMenu(moveFocus) {
+      themeMenu.hidden = false;
+      themeToggle.setAttribute('aria-expanded', 'true');
+      if (moveFocus) getSelectedOption().focus();
+    }
+
+    function closeMenu(returnFocus) {
+      if (!isMenuOpen() && themeMenu.hidden) return;
+      themeMenu.hidden = true;
+      themeToggle.setAttribute('aria-expanded', 'false');
+      if (returnFocus) themeToggle.focus();
+    }
+
+    themeToggle.addEventListener('click', () => {
+      if (isMenuOpen()) {
+        closeMenu(false);
+      } else {
+        openMenu(false);
+      }
+    });
+
+    themeToggle.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (!isMenuOpen()) {
+          openMenu(true);
+        } else {
+          getSelectedOption().focus();
+        }
+      } else if (event.key === 'Escape' && isMenuOpen()) {
+        event.preventDefault();
+        closeMenu(false);
+      }
+    });
+
+    themeOptions.forEach((option, index) => {
+      option.addEventListener('click', () => {
+        applyTheme(option.dataset.themeOption || DEFAULT_THEME, true);
+        closeMenu(true);
+      });
+
+      option.addEventListener('keydown', (event) => {
+        let nextIndex = null;
+
+        if (event.key === 'ArrowDown') {
+          nextIndex = (index + 1) % themeOptions.length;
+        } else if (event.key === 'ArrowUp') {
+          nextIndex = (index - 1 + themeOptions.length) % themeOptions.length;
+        } else if (event.key === 'Home') {
+          nextIndex = 0;
+        } else if (event.key === 'End') {
+          nextIndex = themeOptions.length - 1;
+        } else if (event.key === 'Escape') {
+          event.preventDefault();
+          closeMenu(true);
+          return;
+        } else if (event.key === 'Tab') {
+          closeMenu(false);
+          return;
+        }
+
+        if (nextIndex !== null) {
+          event.preventDefault();
+          themeOptions[nextIndex].focus();
+        }
+      });
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      if (!isMenuOpen()) return;
+      if (event.target instanceof Node && !themePicker.contains(event.target)) {
+        closeMenu(false);
+      }
+    });
+
+    themePicker.addEventListener('focusout', () => {
+      if (!isMenuOpen()) return;
+      window.setTimeout(() => {
+        if (isMenuOpen() && !themePicker.contains(document.activeElement)) {
+          closeMenu(false);
+        }
+      }, 0);
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key !== THEME_STORAGE_KEY) return;
+      const stored = event.newValue;
+      const theme =
+        stored && Object.prototype.hasOwnProperty.call(THEMES, stored) ? stored : DEFAULT_THEME;
+      applyTheme(theme, false);
+    });
+
+    applyTheme(getStoredTheme(), false);
   }
 
   /* ------------------------------------------------------------------------
@@ -970,6 +1090,7 @@
   function init() {
     els.currentYear.textContent = String(new Date().getFullYear());
     applySiteLinks();
+    initTheme();
     bindEvents();
     initSnow();
     loadCatalog();

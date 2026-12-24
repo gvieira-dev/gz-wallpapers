@@ -9,14 +9,14 @@ O catálogo de imagens é gerado automaticamente a partir das pastas do projeto 
 <a id="about"></a>
 ## Sobre o projeto
 
-- **Identidade visual:** fundo escuro (`#171522`), cartões em roxo profundo (`#252236`), detalhes em lilás (`#9B87F5`) e tipografia moderna (Sora + Manrope).
-- **Neve contínua:** partículas desenhadas em Canvas 2D atrás da interface, com tamanhos, velocidades, opacidades e oscilação horizontal variados. A quantidade se adapta ao tamanho da tela, pausa quando a aba fica em segundo plano e respeita `prefers-reduced-motion`.
+- **Identidade visual:** tema padrão **GZ Original** com fundo escuro (`#171522`), cartões em roxo profundo (`#252236`), detalhes em lilás (`#9B87F5`) e tipografia moderna (Sora + Manrope). O seletor **Themes** aplica seis paletas completas via CSS Variables: GZ Original, Rose Pine, Nord, Dracula, Midnight e AMOLED.
+- **Neve contínua:** partículas desenhadas em Canvas 2D atrás da interface, com tamanhos, velocidades, opacidades e oscilação horizontal variados. A quantidade se adapta ao tamanho da tela, pausa quando a aba fica em segundo plano e respeita `prefers-reduced-motion`. A neve permanece sempre ativa em todos os temas.
 - **Sem backend e sem frameworks:** apenas HTML5, CSS3 e JavaScript. O Node.js é usado somente para gerar o catálogo `wallpapers.json`.
 - **Caminhos relativos:** funciona tanto localmente quanto publicado em um subdiretório do GitHub Pages (ex.: `https://usuario.github.io/gz-wallpapers/`).
 
 ### Funcionalidades
 
-- Header com logo, link para o repositório GitHub e controle para ligar/desligar a neve (preferência salva no `localStorage`).
+- Header com logo, link para o repositório GitHub e botão **Themes**, que abre um dropdown flutuante com seis temas, cada um identificado pela cor principal, indicador de seleção e preferência salva no `localStorage` (aplicada antes da renderização para evitar mudanças bruscas de aparência).
 - Hero com título, subtítulo, barra de pesquisa e resumo dinâmico da coleção.
 - Exatamente três categorias: **Anime**, **Minimalist** e **Nature**, com filtros horizontais (All, Anime, Minimalist, Nature).
 - Galeria responsiva com cards exibindo nome, categoria, resolução, formato e botão de download.
@@ -25,7 +25,7 @@ O catálogo de imagens é gerado automaticamente a partir das pastas do projeto 
 - Modal de visualização individual com imagem ampliada, metadados, download e fechamento por botão, clique fora ou tecla `Esc`.
 - Download do arquivo original com o nome preservado e feedback visual no botão.
 - Estados de carregamento (skeleton), catálogo vazio, nenhum resultado e erro de carregamento.
-- Acessibilidade: HTML semântico, foco visível, rótulos ARIA, navegação por teclado (`/` foca a busca) e suporte a movimento reduzido.
+- Acessibilidade: HTML semântico, foco visível, rótulos ARIA, navegação por teclado (`/` foca a busca; setas, Home, End e `Esc` no seletor de temas; `Tab`/`Esc` no modal) e suporte a movimento reduzido.
 
 ---
 
